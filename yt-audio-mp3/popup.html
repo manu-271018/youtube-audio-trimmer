@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Audio Extractor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="brand">
+        <span class="icon">🎵</span>
+        <div>
+          <h1>YT Audio Extractor</h1>
+          <p>Extract trimmed audio from YouTube</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="field">
+        <div class="field-top">
+          <label for="yt-url">YouTube Link</label>
+          <button id="btn-current-tab" class="link-btn" type="button">Use Current Tab</button>
+        </div>
+        <input id="yt-url" type="text" placeholder="https://www.youtube.com/watch?v=..." />
+      </div>
+
+      <div class="time-grid">
+        <div class="field">
+          <label for="start-time">Start Time</label>
+          <input id="start-time" type="text" value="0:00" placeholder="0:00 or 30" />
+        </div>
+        <div class="field">
+          <label for="end-time">End Time</label>
+          <input id="end-time" type="text" value="0:30" placeholder="0:30 or 90" />
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input id="mute-tab" type="checkbox" checked />
+        <span>Mute YouTube tab while extracting</span>
+      </label>
+
+      <div class="actions">
+        <button id="btn-extract" class="btn-primary" type="button">Extract Audio</button>
+        <button id="btn-cancel" class="btn-secondary hidden" type="button">Cancel</button>
+      </div>
+    </div>
+
+    <div id="status-box" class="status-box hidden">
+      <div class="status-top">
+        <span id="status-text">Preparing...</span>
+        <span id="status-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
